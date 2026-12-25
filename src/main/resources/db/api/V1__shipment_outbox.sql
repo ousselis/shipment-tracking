@@ -1,0 +1,12 @@
+CREATE TABLE shipment (
+    id UUID PRIMARY KEY,
+    status VARCHAR(16) NOT NULL CHECK (status IN ('CREATED', 'IN_TRANSIT', 'DELIVERED'))
+);
+
+CREATE TABLE shipment_outbox (
+    sequence_number BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id UUID NOT NULL UNIQUE,
+    shipment_id UUID NOT NULL REFERENCES shipment(id),
+    status VARCHAR(16) NOT NULL,
+    sent BOOLEAN NOT NULL DEFAULT FALSE
+);

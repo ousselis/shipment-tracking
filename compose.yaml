@@ -1,0 +1,23 @@
+services:
+  shipments:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: shipments
+      POSTGRES_USER: shipments
+      POSTGRES_PASSWORD: shipments-local
+    ports: ["127.0.0.1:5436:5432"]
+    volumes: [shipments:/var/lib/postgresql/data]
+  notifications:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: notifications
+      POSTGRES_USER: shipments
+      POSTGRES_PASSWORD: shipments-local
+    ports: ["127.0.0.1:5437:5432"]
+    volumes: [notifications:/var/lib/postgresql/data]
+  kafka:
+    image: apache/kafka:4.0.0
+    ports: ["127.0.0.1:9092:9092"]
+volumes:
+  shipments:
+  notifications:
